@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>COSMOS – Beyond Our World</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Inter:wght@300;400;500&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <canvas id="scene"></canvas>
+  <div id="vignette"></div>
+  <div id="reticle" aria-hidden="true"><i></i><i></i><i></i><i></i><b></b></div>
+
+  <div id="loader">
+    <div class="brand-sm">COSMOS</div>
+    <div class="bar"><i id="loadBar"></i></div>
+    <p>Preparing the universe…</p>
+  </div>
+
+  <section id="intro" class="hidden">
+    <h1>COSMOS</h1>
+    <p class="sub">Beyond Our World</p>
+    <button id="start" class="cta" type="button">Start Exploring</button>
+    <button id="introSnd" class="ghost" type="button">♪ Sound: Off</button>
+    <p class="hint">Headphones recommended</p>
+  </section>
+
+  <div id="hud" class="hidden">
+    <header>
+      <span class="brand-sm">COSMOS</span>
+      <div class="progress">
+        <span id="progText">Explored 0 / 9</span>
+        <div class="bar"><i id="progBar"></i></div>
+      </div>
+      <div class="actions">
+        <div class="sound muted" id="soundCtl">
+          <button id="snd" class="btn" type="button" aria-label="Unmute sound" title="Mute / unmute">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 9v6h4l5 4V5L8 9H4z"/>
+              <path class="w" d="M16.5 9.2a4 4 0 0 1 0 5.6"/>
+              <path class="w" d="M19 6.7a8 8 0 0 1 0 10.6"/>
+              <path class="m" d="M16.5 9.5l4.5 5M21 9.5l-4.5 5"/>
+            </svg>
+          </button>
+          <input id="vol" type="range" min="0" max="100" value="60" aria-label="Volume">
+        </div>
+        <div class="btns">
+          <button id="mbtn" class="btn" type="button" title="Missions and achievements"><span>◎</span><span class="lbl">Missions</span><i id="mDot" class="dot"></i></button>
+          <button id="fs" class="btn" type="button" title="Fullscreen"><span>⛶</span><span class="lbl">Fullscreen</span></button>
+          <button id="reset" class="btn" type="button" title="Reset camera"><span>↺</span><span class="lbl">Reset view</span></button>
+        </div>
+      </div>
+    </header>
+
+    <aside id="telemetry" aria-label="Simulated flight data">
+      <p class="eyebrow">Flight data <em class="sim">Simulated</em></p>
+      <div class="row"><span>MET</span><b id="tMet">T+00:00:00</b></div>
+      <div class="row"><span>Target</span><b id="tTarget">SOLAR SYSTEM</b></div>
+      <div class="row"><span id="tRangeL">View range</span><b id="tRange">–</b></div>
+      <div class="row"><span>Heading</span><b id="tHdg">–</b></div>
+      <div class="row"><span>Pitch</span><b id="tPit">–</b></div>
+      <div class="row"><span>Link</span><b class="ok">NOMINAL</b></div>
+    </aside>
+
+    <aside id="card"></aside>
+    <nav id="rail" aria-label="Planets"></nav>
+  </div>
+
+  <div id="discovery" aria-live="polite"></div>
+  <div id="toasts" aria-live="polite"></div>
+
+  <div id="missions" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+    <div class="modal-box">
+      <button class="x" id="mClose" type="button" aria-label="Close missions">✕</button>
+      <p class="eyebrow">Space Explorer Mode</p>
+      <h2 id="mTitle">Missions</h2>
+      <p class="desc">Fly to worlds, complete missions and unlock achievements.</p>
+      <div id="mList"></div>
+      <h3 class="h3"><span>Achievements</span><span id="achCount">0 / 8</span></h3>
+      <div id="achGrid"></div>
+    </div>
+  </div>
+
+  <div id="tip"></div>
+
+  <script>
+    setTimeout(() => {
+      if (!window.__cosmosReady) {
+        document.querySelector('#loader p').textContent =
+          'Still loading… Open with Live Server and check your internet connection.';
+      }
+    }, 8000);
+  </script>
+  <script type="module" src="main.js"></script>
+</body>
+</html>
